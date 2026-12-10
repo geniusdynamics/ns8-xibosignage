@@ -36,10 +36,10 @@ EOF
 
 | Image | Version |
 |---|---|
-| `docker.io/mariadb` | `13.0.2` |
+| `docker.io/mysql` | `8.4.13.1` |
 | `ghcr.io/xibosignage/xibo-xmr` | `1.5` |
-| `ghcr.io/xibosignage/xibo-cms` | `release-4.0.13` |
-| `docker.io/memcached` | `alpine` |
+| `ghcr.io/xibosignage/xibo-cms` | `release-4.5.6` |
+| `docker.io/memcached` | `1.6.46-alpine` |
 | `docker.io/ianw/quickchart` | `v1.8.1` |
 
 ## Network and access
