@@ -36,10 +36,10 @@ EOF
 
 | Image | Version |
 |---|---|
-| `docker.io/mariadb` | `13.0.2` |
+| `docker.io/mysql` | `8.4.13.1` |
 | `ghcr.io/xibosignage/xibo-xmr` | `1.5` |
-| `ghcr.io/xibosignage/xibo-cms` | `release-4.0.13` |
-| `docker.io/memcached` | `alpine` |
+| `ghcr.io/xibosignage/xibo-cms` | `release-4.5.6` |
+| `docker.io/memcached` | `1.6.46-alpine` |
 | `docker.io/ianw/quickchart` | `v1.8.1` |
 
 ## Network and access
@@ -129,3 +129,14 @@ Application documentation: https://docs.xibosignage.com/
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).
+
+## Metrics
+
+`imageroot/bin/export-metrics` exports Prometheus metrics through the NS8 node
+exporter (run every 5 minutes, no HTTP port is opened): `xibosignage_module_info`,
+`xibosignage_module_configured`, `xibosignage_containers_running` and
+`xibosignage_containers_total`.
+
+Metrics are on by default. Disable them per instance with
+`redis-exec HSET module/<module_id>/metrics enabled 0`, re-enable with
+`enabled 1`; `METRICS_ENABLED=0` in the module environment also disables them.
